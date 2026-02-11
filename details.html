@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Ország Részletek</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow-y: auto; background: #050505; }
+        .card { display: flex; max-width: 1000px; width: 90%; background: #111; border: 1px solid #00d4ff; }
+        .card-img { width: 50%; object-fit: cover; }
+        .card-body { width: 50%; padding: 40px; }
+        .stat { margin-bottom: 20px; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        .label { color: #00d4ff; font-size: 0.7rem; text-transform: uppercase; font-family: monospace; }
+        .val { font-size: 1.4rem; font-weight: bold; display: block; margin-top: 5px; }
+        @media (max-width: 768px) { .card { flex-direction: column; } .card-img, .card-body { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div id="view"></div>
+    <script src="script.js"></script>
+    <script>
+        const name = new URLSearchParams(window.location.search).get('country');
+        const c = countries.find(x => x.name === name);
+        if(c) {
+            document.getElementById('view').innerHTML = `
+                <div class="card">
+                    <img class="card-img" src="https://picsum.photos/seed/${encodeURIComponent(c.name)}/800/1200">
+                    <div class="card-body">
+                        <h1 style="font-size:3rem; margin-bottom:20px;">${c.name}</h1>
+                        <div class="stat"><span class="label">Kontinens</span><span class="val">${c.cont}</span></div>
+                        <div class="stat"><span class="label">Főváros</span><span class="val">${c.cap}</span></div>
+                        <div class="stat"><span class="label">Népesség</span><span class="val">${c.pop} fő</span></div>
+                        <div class="stat"><span class="label">Pénznem</span><span class="val">${c.cur}</span></div>
+                        <div class="stat"><span class="label">Beszélt nyelvek</span><span class="val">${c.lang}</span></div>
+                        <a href="index.html" class="btn-more">← VISSZA</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
